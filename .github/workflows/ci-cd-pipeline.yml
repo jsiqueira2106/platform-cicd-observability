@@ -1,0 +1,27 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build & Push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/app:latest
+
+      - name: Deploy to Kubernetes with Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: v3.15.0
+        run: |
+          helm upgrade --install myapp ./kubernetes/helm \
+            --namespace production \
+            --set image.tag=latest
