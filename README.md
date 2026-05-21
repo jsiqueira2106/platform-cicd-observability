@@ -11,5 +11,3 @@ Complete CI/CD and monitoring stack for Kubernetes platforms.
 
 **Tech Stack**
 GitHub Actions · Kubernetes · Helm · Prometheus · Grafana · Docker
-
-Used in production at Sympla and will bank.
